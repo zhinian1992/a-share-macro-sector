@@ -74,6 +74,19 @@ class ResearchToolsTest(unittest.TestCase):
         for other in ({**item, "id": "E99"}, {**item, "published_on": "2025-06-12"}):
             self.result("evidence", {**data, "items": [item, other]}, success=False)
 
+    def test_ambiguous_future_revisions_do_not_block_historical_replay(self):
+        data = example("evidence")
+        first = data["items"][0]
+        later = {**first, "id": "R1", "published_on": "2025-07-15", "value": "后续勘误甲"}
+        last = {**later, "id": "R2", "value": "后续勘误乙"}
+        data["items"] = [last, first, later]
+        result = self.result("evidence", data)
+        self.assertEqual(result["eligible"], [first])
+        self.assertEqual(result["not_yet_public_ids"], ["R1", "R2"])
+        self.assertNotIn("后续勘误", str(result))
+        # 跨过两个修订的公开日后，判断哪一个最新才需要确定同日先后。
+        self.result("evidence", {**data, "as_of": "2025-07-16"}, success=False)
+
     def test_dated_classifications_and_summary_conservation(self):
         result = self.result("exposure", example("exposure"))
         self.assertEqual(result["status"], "available")
@@ -103,6 +116,19 @@ class ResearchToolsTest(unittest.TestCase):
         self.assertEqual(self.result("exposure", {**data, "as_of": "2025-04-21"})["status"],
                          "available")
 
+    def test_unavailable_report_contents_cannot_block_a_historical_cutoff(self):
+        data = example("exposure")
+        data["positions"].append(data["positions"][0])
+        data.update(as_of=data["published_on"], as_of_at="2025-04-21T15:00:00+08:00")
+        self.assertEqual(self.result("exposure", data)["status"], "publication_time_unknown")
+        data["published_at"] = "2025-04-21T15:01:00+08:00"
+        result = self.result("exposure", data)
+        self.assertEqual(result["status"], "not_yet_public")
+        self.assertNotIn("positions", result)
+        self.assertNotIn("source", result)
+        data["as_of_at"] = data["published_at"]
+        self.result("exposure", data, success=False)
+
     def test_zero_coverage_and_precision(self):
         data = example("exposure")
         empty = self.result("exposure", {**data, "positions": []})
@@ -129,6 +155,23 @@ class ResearchToolsTest(unittest.TestCase):
         self.result("exposure", {**data, "positions": [base, {**base, "id": "a"}]}, success=False)
         del data["positions"][0]["basis_known_on"]
         self.result("exposure", data, success=False)
+
+    def test_security_aliases_and_market_boundaries(self):
+        data = example("exposure")
+        row = {"weight_pct": 10, "bucket": "unknown", "basis": "模拟报告"}
+        def snapshot(*ids):
+            return {**data, "positions": [{**row, "id": value} for value in ids]}
+
+        for code, market in [("600519", "sh"), ("300502", "sz"), ("920001", "bj")]:
+            canonical = f"{code}.{market.upper()}"
+            for alias in (market + code, market + "." + code, code + market):
+                with self.subTest(canonical=canonical, alias=alias):
+                    self.result("exposure", snapshot(canonical, alias), success=False)
+
+        distinct = ["SH600000", "600000.SZ", "600000.BJ", "600000", "600000.HK", "600000.US"]
+        result = self.result("exposure", snapshot(*distinct))
+        self.assertEqual(result["disclosed_input_pct"], 60)
+        self.assertEqual([position["id"] for position in result["positions"]], distinct)
 
     def test_reject_ambiguous_or_invalid_json(self):
         for raw in ('{"as_of":"2025-06-01","as_of":"2025-06-30","items":[]}',

@@ -1,0 +1,31 @@
+{
+  "as_of": "2025-05-06",
+  "as_of_at": "2025-05-06T15:00:00+08:00",
+  "weights_on": "2025-05-06",
+  "weights_at": "2025-05-06T15:00:00+08:00",
+  "holdings_on": "2025-03-31",
+  "thesis": "虚构案例：客户扩大采购预算将直接惠及供应商X、Y、Z",
+  "cash_pct": 20, "other_pct": 0,
+  "funds": [
+    {"fund":"示例ETF甲", "weight_pct":50, "report":{
+      "holdings_on":"2025-03-31", "published_on":"2025-04-21",
+      "source":"模拟一季报甲；所有证券代号均为虚构", "denominator":"fund_nav",
+      "positions":[
+        {"id":"X","weight_pct":20,"bucket":"direct","basis":"采购合同X","basis_known_on":"2025-03-15"},
+        {"id":"Y","weight_pct":10,"bucket":"direct","basis":"采购合同Y","basis_known_on":"2025-03-15"},
+        {"id":"R","weight_pct":25,"bucket":"other","basis":"客户不在该项目范围","basis_known_on":"2025-03-15"},
+        {"id":"CASH","weight_pct":10,"bucket":"cash","basis":"季报现金","basis_known_on":"2025-04-21"}
+      ]
+    }},
+    {"fund":"示例ETF乙", "weight_pct":30, "report":{
+      "holdings_on":"2025-03-31", "published_on":"2025-04-25",
+      "source":"模拟一季报乙；所有证券代号均为虚构", "denominator":"fund_nav",
+      "positions":[
+        {"id":"X","weight_pct":10,"bucket":"direct","basis":"采购合同X","basis_known_on":"2025-03-15"},
+        {"id":"Z","weight_pct":30,"bucket":"direct","basis":"采购合同Z","basis_known_on":"2025-03-15"},
+        {"id":"S","weight_pct":10,"bucket":"other","basis":"客户不在该项目范围","basis_known_on":"2025-03-15"},
+        {"id":"CASH","weight_pct":20,"bucket":"cash","basis":"季报现金","basis_known_on":"2025-04-25"}
+      ]
+    }}
+  ]
+}
