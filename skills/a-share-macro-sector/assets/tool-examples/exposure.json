@@ -1,0 +1,17 @@
+{
+  "fund": "示例设备ETF（虚构）",
+  "thesis": "已获采购认证的纯设备供应商争取份额，进口设备渠道面临订单压力",
+  "source": "模拟季报·2025年一季度持仓节选；分母为基金资产净值",
+  "as_of": "2025-06-30",
+  "holdings_on": "2025-03-31",
+  "published_on": "2025-04-21",
+  "denominator": "fund_nav",
+  "positions": [
+    {"id":"A","weight_pct":18.5,"bucket":"direct","basis":"模拟业务说明及认证名单，单一设备供应业务","basis_known_on":"2025-04-01"},
+    {"id":"B","weight_pct":7,"bucket":"headwind","basis":"模拟业务说明，主营受影响的进口设备渠道","basis_known_on":"2025-04-02"},
+    {"id":"C","weight_pct":12,"bucket":"mixed","basis":"模拟集团披露，供应设备且经营进口渠道，利益方向不同","basis_known_on":"2025-04-03"},
+    {"id":"D","weight_pct":9,"bucket":"indirect","basis":"模拟合同，承担维护服务，取决于后续装机量","basis_known_on":"2025-04-06"},
+    {"id":"E","weight_pct":3.5,"bucket":"direct","basis":"模拟认证名单，7月才首次公布","basis_known_on":"2025-07-15"},
+    {"id":"CASH","weight_pct":5,"bucket":"cash","basis":"模拟季报，现金权重","basis_known_on":"2025-04-21"}
+  ]
+}

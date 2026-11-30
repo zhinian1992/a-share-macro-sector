@@ -1,0 +1,10 @@
+{
+  "as_of": "2025-07-01",
+  "as_of_at": "2025-07-01T15:00:00+08:00",
+  "items": [
+    {"id":"T01","series":"示例海外设备规则","kind":"announcement","reference_on":"2025-06-30","published_on":"2025-07-01","published_at":"2025-06-30T21:00:00-04:00","source":"虚构·海外原文","value":"美东前一晚发布，折合北京时间当日上午9点"},
+    {"id":"T02","series":"示例国内项目预案","kind":"announcement","reference_on":"2025-06-30","published_on":"2025-07-01","published_at":"2025-07-01T15:01:00+08:00","source":"虚构·预案","value":"该预案发布于收盘后"},
+    {"id":"T03","series":"示例招标结果","kind":"announcement","reference_on":"2025-06-30","published_on":"2025-07-01","source":"虚构·采购平台","value":"原始资料只保留了发布日期"},
+    {"id":"T04","series":"示例行业景气调查","kind":"forecast","reference_on":"2025-09-30","published_on":"2025-07-01","published_at":"2025-07-01T07:00:00Z","source":"虚构·调查报告","value":"UTC上午7点，北京时间15点首次公开"}
+  ]
+}

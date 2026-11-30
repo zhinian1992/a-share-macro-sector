@@ -1,0 +1,10 @@
+{
+  "as_of": "2025-06-30",
+  "items": [
+    {"id":"E01","series":"示例市场设备订单金额同比","kind":"observation","reference_on":"2025-05-31","published_on":"2025-06-10","source":"模拟统计公报·6月初值","value":"+4.0%（初值）"},
+    {"id":"E02","series":"示例市场设备订单金额同比","kind":"observation","reference_on":"2025-05-31","published_on":"2025-06-25","source":"模拟统计公报·6月勘误","value":"+2.5%（修订值）"},
+    {"id":"E03","series":"示例市场设备订单金额同比","kind":"observation","reference_on":"2025-05-31","published_on":"2025-07-15","source":"模拟统计公报·7月勘误","value":"+1.0%（修订值）"},
+    {"id":"E04","series":"示例采购办法","kind":"announcement","reference_on":"2025-06-15","published_on":"2025-06-18","effective_on":"2025-08-01","source":"模拟主管部门·采购办法","value":"已公布，指定产品的采购要求将调整"},
+    {"id":"E05","series":"示例机构设备交付预测","kind":"forecast","reference_on":"2025-09-30","published_on":"2025-06-28","source":"模拟研究机构·6月调查","value":"受访者预测三季度交付同比增长5%"}
+  ]
+}
