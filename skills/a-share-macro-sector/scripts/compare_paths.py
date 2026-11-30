@@ -56,6 +56,8 @@ def path_metrics(values, days):
         "total_return_pct": (growth - 1) * 100,
         "cagr_pct": (growth ** (365.2425 / span) - 1) * 100 if span >= 365 else None,
         "max_drawdown_loss_pct": depth * 100,
+        "current_drawdown_loss_pct": (1.0 - values[-1] / high) * 100,
+        "days_since_high": (days[-1] - days[high_at]).days,
         "peak_at": days[peak].isoformat() if peak is not None else None,
         "trough_at": days[trough].isoformat() if trough is not None else None,
         "regained_peak_at": days[recovery].isoformat() if recovery is not None else None,

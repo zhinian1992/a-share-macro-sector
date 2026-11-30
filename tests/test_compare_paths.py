@@ -38,6 +38,17 @@ class ComparePathsTest(unittest.TestCase):
         self.assertEqual(metrics["max_drawdown_loss_pct"], 0)
         self.assertIsNone(metrics["peak_at"])
         self.assertIsNone(metrics["cagr_pct"])
+        self.assertEqual(metrics["current_drawdown_loss_pct"], 0)
+        self.assertEqual(metrics["days_since_high"], 0)
+
+    def test_recovered_worst_drawdown_and_later_open_drawdown(self):
+        for row, value in zip(self.data["observations"], [100, 70, 110, 99]):
+            row["values"]["模拟行业组合"] = value
+        subject = module.compare(self.data)["series"]["模拟行业组合"]
+        self.assertAlmostEqual(subject["max_drawdown_loss_pct"], 30)
+        self.assertEqual(subject["regained_peak_at"], "2024-09-30")
+        self.assertAlmostEqual(subject["current_drawdown_loss_pct"], 10)
+        self.assertEqual(subject["days_since_high"], 94)
 
     def test_rejects_misalignment_and_bad_values(self):
         for bad in (None, -0.2, 0, True, math.nan, math.inf):
