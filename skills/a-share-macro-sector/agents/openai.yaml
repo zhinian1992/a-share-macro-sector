@@ -1,0 +1,4 @@
+interface:
+  display_name: "A股宏观战略与行业ETF研究"
+  short_description: "按长中短期追踪中外战略与经济周期，验证产业传导和行业ETF实际敞口"
+  default_prompt: "用 $a-share-macro-sector 分析当前国内外宏观环境，选出值得研究的A股行业，并说明哪些证据会改变判断。"
