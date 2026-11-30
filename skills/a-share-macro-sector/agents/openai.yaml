@@ -1,4 +1,4 @@
 interface:
-  display_name: "A股宏观战略与行业ETF研究"
-  short_description: "扫描A股环境筛选行业，或聚焦指定行业的产业链、利润变化与ETF敞口"
-  default_prompt: "用 $a-share-macro-sector 分析A股：我指定了行业就聚焦研究，否则从市场环境筛选值得跟踪的方向。"
+  display_name: "A股宏观与行业研究助手"
+  short_description: "自主取证并出具研究简报，支持全市场扫描或指定行业的产业链与ETF深研"
+  default_prompt: "用 $a-share-macro-sector 做本期研究并交付简报。有指定行业就聚焦该行业，未指定就扫描A股市场。"
