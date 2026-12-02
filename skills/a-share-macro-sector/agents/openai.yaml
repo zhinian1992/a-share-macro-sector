@@ -1,4 +1,4 @@
 interface:
   display_name: "A股宏观与行业研究助手"
-  short_description: "自主取证并出具研究简报，支持全市场扫描或指定行业的产业链与ETF深研"
-  default_prompt: "用 $a-share-macro-sector 做本期研究并交付简报。有指定行业就聚焦该行业，未指定就扫描A股市场。"
+  short_description: "扫描A股或深研指定行业，按板块指数列出下一交易日的买入观察条件"
+  default_prompt: "用 $a-share-macro-sector 做本期研究，有指定行业就聚焦，未指定就扫描A股，并列出下一交易日值得观察的板块及其指数触发条件。"
