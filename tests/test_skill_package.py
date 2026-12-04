@@ -33,4 +33,4 @@ class SkillPackagingTest(unittest.TestCase):
             for target in re.findall(r"\]\(([^)\s]+\.md)\)", page.read_text(encoding="utf-8")):
                 if not urlsplit(target).scheme:
                     pending.append(page.parent / target)
-        self.assertTrue(set((PACKAGE / "references").glob("*.md")) <= seen)
+        self.assertTrue(set((PACKAGE / "references").rglob("*.md")) <= seen)
